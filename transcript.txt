@@ -1,0 +1,47 @@
+$ bash run_all.sh
+README.md: OK
+EVIDENCE-INDEX.md: OK
+SAFETY-BOUNDARY.md: OK
+ENVIRONMENT.md: OK
+requirements.txt: OK
+harness/model.py: OK
+evidence/harness.log: OK
+case=sizes-ML-KEM-512 category=acceptance input={"ct": 768, "dk": 1632, "ek": 800, "secret": 32} observed=(800, 1632, 768, 32) expected=(800, 1632, 768, 32) status=PASS sha256=f5ec60c5fd478fbf09c172eab154bcdc4cf2733ad4be72e00042241538c1552b
+case=valid-decapsulation-ML-KEM-512 category=acceptance input={"ct_sha256": "cd7514289eec56f67c8ba8e6dc4761b3548cb15f1a702a3fc2a867465ef1cfe8", "secret_sha256": "1d3e296dd25496da56ee1bb9b545c35b93ccc29405c5d5b98a44aec53eb0caa2"} observed=True expected=True status=PASS sha256=17fbb9c97adb69de951d34d6bb1655a1ddcc8011c686ed467cc0be75d1fb50e3
+case=sizes-ML-KEM-768 category=acceptance input={"ct": 1088, "dk": 2400, "ek": 1184, "secret": 32} observed=(1184, 2400, 1088, 32) expected=(1184, 2400, 1088, 32) status=PASS sha256=735c5861e2206e854ff16c89c0a0aead849960b53ee3bc23665f179778dd1e61
+case=valid-decapsulation-ML-KEM-768 category=acceptance input={"ct_sha256": "cc8a212884650ab3713cdec0499d888105783d2a9044903f5df146eed8750cb4", "secret_sha256": "cb509ba18fdc918aec91c8eed280aaa5f25ff473dae8a3eed0419187fbbff413"} observed=True expected=True status=PASS sha256=81f7a8c555b5dfd31b8f0ad32cee8f79a3b13215a7ab388308d74711557a2a80
+case=sizes-ML-KEM-1024 category=acceptance input={"ct": 1568, "dk": 3168, "ek": 1568, "secret": 32} observed=(1568, 3168, 1568, 32) expected=(1568, 3168, 1568, 32) status=PASS sha256=a15120ded6f7e738a159e4cb5d10d91b22792fdf63b656aad97ebe49511f44a8
+case=valid-decapsulation-ML-KEM-1024 category=acceptance input={"ct_sha256": "3b0daa2402e9a1343f049172045fceb6259708b4cfe993fe60f82e728101aa7f", "secret_sha256": "c486d467b6d9b5a848979a3b7e885eb3bde17a2f9902688955552c3915bdd356"} observed=True expected=True status=PASS sha256=e9478ec6d2f5c25c4638690ed554766579d11b31db204ba8e27c1126d6a2770b
+case=deterministic-seed-reproducible category=acceptance input={"ct_sha256": "dafa68b4ee065ab38b2dab8b6f1c5bf4a8cc25fd3221a3f55b1f4e290b52fd0c", "ek_sha256": "2768de454d9327fad542dc37d9d3fa18ece9404c92d11fb530ee7ee2d0c82e91"} observed=2768de454d9327fad542dc37d9d3fa18ece9404c92d11fb530ee7ee2d0c82e91 expected=2768de454d9327fad542dc37d9d3fa18ece9404c92d11fb530ee7ee2d0c82e91 status=PASS sha256=5d706de1ca3bb24ba4eece1483a1c5b78a3b57cde65789c9b00d8340e7bf3236
+case=implicit-rejection-first-byte category=negative input={"bad_ct_sha256": "ee1260d3f17782a1c0e759c41cb7ca18998442b1fc1042cc975cae66a1281242", "rejected_secret_sha256": "d3d82b12f58510786e0a64a17c9bc7470afe9a69ace879af062ae6122c11af75"} observed=(32, False) expected=(32, False) status=PASS sha256=cfd995da4b2b97f6dc1d1935f3385e56813ee99e9d3ce21bec607388b9406246
+case=implicit-rejection-deterministic-first-byte category=negative input={"bad_ct_sha256": "ee1260d3f17782a1c0e759c41cb7ca18998442b1fc1042cc975cae66a1281242"} observed=True expected=True status=PASS sha256=e1cf73ce93d7857941f8593ce74e9f5fdeecbdd27a753fc40ed8da9423dfaee1
+case=implicit-rejection-last-byte category=negative input={"bad_ct_sha256": "331af5d4f49f74c9a17f14b7cdb622c7c6b4bb21af075ba52d52ad8851f51d8d", "rejected_secret_sha256": "b8ebb6063a3443e4a43df022d778dbf61022d435093d99f5b321f6c5e0b74300"} observed=(32, False) expected=(32, False) status=PASS sha256=8941e4857dfe22e01b88a34848e8381643699e105a7127b449e208365d7afbea
+case=implicit-rejection-deterministic-last-byte category=negative input={"bad_ct_sha256": "331af5d4f49f74c9a17f14b7cdb622c7c6b4bb21af075ba52d52ad8851f51d8d"} observed=True expected=True status=PASS sha256=25457641ba34ecf4a692ddf13f1a14bf8a895a31cb21bd1ed524cec21e7f24a6
+case=implicit-rejection-middle-byte category=negative input={"bad_ct_sha256": "7d59596a052880adc2c4c945cc2b300a76a23936fe9021d3b8fed5337e6be179", "rejected_secret_sha256": "a4ecdb3c09a1cc47f247ef6c9666d3196c920faa7ce670d4decec8cbf3695439"} observed=(32, False) expected=(32, False) status=PASS sha256=a1260a4bfffad718f9af2995706c3e0d0bf199c7ce6688aea8a529595a37b2c6
+case=implicit-rejection-deterministic-middle-byte category=negative input={"bad_ct_sha256": "7d59596a052880adc2c4c945cc2b300a76a23936fe9021d3b8fed5337e6be179"} observed=True expected=True status=PASS sha256=2d13cb89e3e3898f539d6fd96b9bde53a4b1c66eec2072a0c49ee05f46dd2da5
+case=implicit-rejection-all-zero-ciphertext category=negative input={"bad_ct_sha256": "0e40a09dd6c3d8b503c0095444488c25f0fa19356ddd9b77a16219cb1cec69e6", "rejected_secret_sha256": "a4c5d48264aa602f631089ae52b7467bc66cefa8eab02052374481df9890636f"} observed=(32, False) expected=(32, False) status=PASS sha256=c3e187595e7392ff7a9c382a8d294a82b00b942d85b76646e464f5c66cdfe42f
+case=implicit-rejection-deterministic-all-zero-ciphertext category=negative input={"bad_ct_sha256": "0e40a09dd6c3d8b503c0095444488c25f0fa19356ddd9b77a16219cb1cec69e6"} observed=True expected=True status=PASS sha256=407f087c8ac616225da2864c7bed3ccc673a2cbf5a3a05a2005363fcda2fb99f
+case=wrong-decapsulation-key-implicit-rejection category=negative input={"wrong_secret_sha256": "f28564f4c98f7e4ede9d471c4030c9cd8a63b391c2309f8944b6bb53ac27fa02"} observed=(32, False) expected=(32, False) status=PASS sha256=fe2b41445269a98deb8ab74a6f98826923eaf166bb23f9f818c6d9b454f8ddb9
+case=constant-shape-output category=acceptance input={"output_lengths": [32]} observed=[32] expected=[32] status=PASS sha256=e9d4e0c0d42d65913fd65ccf74e851802090621d0c57a4cf3af00feb7e7a50c6
+case=truncated-ciphertext category=negative input={"case": "truncated-ciphertext"} observed=ValueError expected=ValueError status=PASS sha256=f1aea7bd55fe34c8ba1847895cf7381e18235b77d9d6eb8697aaf6699d1bf2ba
+case=extended-ciphertext category=negative input={"case": "extended-ciphertext"} observed=ValueError expected=ValueError status=PASS sha256=30b9b5da823f09d7977fee700dd1bbf541b0827feffac91f3da51f1201d9de00
+case=empty-ciphertext category=negative input={"case": "empty-ciphertext"} observed=ValueError expected=ValueError status=PASS sha256=6ed9d5f625f275da57acf1a94afa308c6755eecd91e49bb988ded66883f4ba88
+case=malformed-encapsulation-key-short category=negative input={"case": "malformed-encapsulation-key-short"} observed=ValueError expected=ValueError status=PASS sha256=73dff5781ea0ac90db2f63d45e5587c4fe854cfa3dc297568c48fa6bd3f437ab
+case=malformed-encapsulation-key-long category=negative input={"case": "malformed-encapsulation-key-long"} observed=ValueError expected=ValueError status=PASS sha256=194b925b8df81976b775a0ff5792c7821bd12eb7d7e5bbe84e0da5668e27c8c1
+case=malformed-decapsulation-key category=negative input={"case": "malformed-decapsulation-key"} observed=ValueError expected=ValueError status=PASS sha256=1e7d69f4c5fe2560400cd183a12c369e32cb744818f2803b66eae7ec9fc939e4
+case=zero-encapsulation-key-shape category=negative input={"ct_sha256": "d6a59cdda464cab4af0590339941639fcf26597f6dee46ec7d6bade070e03f4e"} observed=(32, 1088) expected=(32, 1088) status=PASS sha256=5198b7fcfae5f70904774847b9d4fc5e94c0e59681833ff95e99e48d7d8fed61
+case=manifest-README.md category=integrity input={"file": "README.md", "sha256": "baed89142ffdd582243a35dd78e18cda2e1a74a4a47601adf3e0adcd55709bd1"} observed=baed89142ffdd582243a35dd78e18cda2e1a74a4a47601adf3e0adcd55709bd1 expected=baed89142ffdd582243a35dd78e18cda2e1a74a4a47601adf3e0adcd55709bd1 status=PASS sha256=b94d51433c538d9c4e6cfb10f77bc8a7cbee9d7baace406ff0cdf56cdaf63fcd
+case=manifest-EVIDENCE-INDEX.md category=integrity input={"file": "EVIDENCE-INDEX.md", "sha256": "25f2a0d6bc937e26b1bbcfb4e9bbe9530aba4d8d0077560197af6327d91d079e"} observed=25f2a0d6bc937e26b1bbcfb4e9bbe9530aba4d8d0077560197af6327d91d079e expected=25f2a0d6bc937e26b1bbcfb4e9bbe9530aba4d8d0077560197af6327d91d079e status=PASS sha256=b40d57d15094de1107087fd3ccaefb8b61c2ee28f392b6762e855107bdd32737
+case=manifest-SAFETY-BOUNDARY.md category=integrity input={"file": "SAFETY-BOUNDARY.md", "sha256": "6897fee8f0102387b9bea8945907fb9a0143c5a778f3d34d2e7487c6f0b08766"} observed=6897fee8f0102387b9bea8945907fb9a0143c5a778f3d34d2e7487c6f0b08766 expected=6897fee8f0102387b9bea8945907fb9a0143c5a778f3d34d2e7487c6f0b08766 status=PASS sha256=646bb635be46ae57788d5ed91ac13e1819138a06b216a4a7e4aef59df2ee78ae
+case=manifest-tamper-detected category=integrity input={"file": "README.md", "tampered_sha256": "67050becc98d0031022dfb4413a9f3bbca0f232ae0c451315df8eb072cc78575"} observed=True expected=True status=PASS sha256=5fcfb206d53efda245eebf755efe3d5b684ac9f009dde1daa303deab9ffbfc7f
+manifest-tamper recorded=baed89142ffdd582243a35dd78e18cda2e1a74a4a47601adf3e0adcd55709bd1 actual=67050becc98d0031022dfb4413a9f3bbca0f232ae0c451315df8eb072cc78575
+cases=28 passed=28
+harness=PASS
+README.md: OK
+EVIDENCE-INDEX.md: OK
+SAFETY-BOUNDARY.md: OK
+ENVIRONMENT.md: OK
+requirements.txt: OK
+harness/model.py: OK
+evidence/harness.log: OK
+exit_status=0
